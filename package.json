@@ -1,0 +1,77 @@
+{
+  "name": "antigravity-proxy-gateway",
+  "version": "5.0.0",
+  "description": "Unified AI proxy gateway - Kiro + OmniRoute + Antigravity - Free-tier Claude models for Claude Code",
+  "main": "src/index.js",
+  "type": "module",
+  "bin": {
+    "antigravity-proxy-gateway": "bin/cli.js"
+  },
+  "files": [
+    "src",
+    "bin",
+    "scripts"
+  ],
+  "scripts": {
+    "start": "bun run src/index.js",
+    "dev": "bun --watch src/index.js",
+    "gateway": "bun run src/index.js",
+    "kiro": "python3 /tmp/kiro-gateway/main.py --port 8000",
+    "omniroute": "/tmp/npm-global/bin/omniroute --port 20128",
+    "accounts": "bun run src/accounts-cli.js",
+    "accounts:add": "bun run src/accounts-cli.js add",
+    "accounts:list": "bun run src/accounts-cli.js list",
+    "accounts:remove": "bun run src/accounts-cli.js remove",
+    "accounts:verify": "bun run src/accounts-cli.js verify",
+    "doctor": "bun run scripts/doctor.js",
+    "setup:kiro": "bash scripts/setup-kiro-omniroute.sh install",
+    "start:kiro": "bash scripts/setup-kiro-omniroute.sh start",
+    "stop:services": "bash scripts/setup-kiro-omniroute.sh stop",
+    "status:services": "bash scripts/setup-kiro-omniroute.sh status",
+    "deploy:workers": "bash scripts/deploy-cf-workers.sh",
+    "health": "curl -s http://localhost:8080/health | head -1",
+    "lint": "eslint src/",
+    "lint:fix": "eslint src/ --fix"
+  },
+  "keywords": [
+    "claude",
+    "anthropic",
+    "antigravity",
+    "kiro",
+    "omniroute",
+    "9router",
+    "proxy",
+    "ai-gateway",
+    "free-ai",
+    "vertex-ai",
+    "codewhisperer"
+  ],
+  "author": "Badri Narayanan",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/badri-s2001/antigravity-claude-proxy.git"
+  },
+  "homepage": "https://github.com/badri-s2001/antigravity-claude-proxy#readme",
+  "bugs": {
+    "url": "https://github.com/badri-s2001/antigravity-claude-proxy/issues"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "dependencies": {
+    "better-sqlite3": "^11.6.0",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.7",
+    "express": "^4.18.2",
+    "pino": "^9.5.0",
+    "pino-pretty": "^13.0.0",
+    "puppeteer": "^24.34.0",
+    "puppeteer-extra": "^3.3.6",
+    "puppeteer-extra-plugin-stealth": "^2.11.2"
+  },
+  "devDependencies": {
+    "eslint": "^9.17.0",
+    "prettier": "^3.4.2"
+  }
+}
